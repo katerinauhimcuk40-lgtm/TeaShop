@@ -1,0 +1,1 @@
+Server=localhost;Database=TeaShop_Main;Trusted_Connection=True;TrustServerCertificate=True

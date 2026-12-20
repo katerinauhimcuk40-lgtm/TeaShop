@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Звіт №4: Сума покупок за клієнтом за період</title>
+<style>
+body{font-family:"Segoe UI",Arial,sans-serif;margin:24px;color:#222}
+h1{font-size:22px;margin:0 0 6px}
+.desc{color:#444;margin:0 0 4px;max-width:900px}
+.meta{color:#777;font-size:13px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #b5b5b5;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#e4eddf}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.idx,th.idx{width:40px;text-align:right;color:#666}
+tbody tr:nth-child(even) td{background:#f8f8f8}
+.empty{color:#777;text-align:center}
+.foot{margin-top:12px;font-size:13px;color:#555}
+button{font-size:14px;padding:6px 16px;margin-bottom:16px;cursor:pointer}
+@media print{.noprint{display:none}body{margin:0}th{background:#eee !important}}
+</style>
+</head>
+<body>
+<button class="noprint" onclick="window.print()">Друкувати</button>
+<h1>Звіт №4. Сума покупок за клієнтом за період</h1>
+<p class="desc">Покупки кожного клієнта за вибраний період: кількість покупок, сума без знижки, відсоток знижки з картки лояльності й сума до сплати. Знижка береться з поточної картки клієнта.</p>
+<div class="meta">Період: 01.11.2026 – 30.11.2026 &nbsp;|&nbsp; Сформовано: 17.12.2026 01:19</div>
+<table>
+<thead><tr><th class="idx">№</th><th>Клієнт</th><th class="num">Покупок</th><th class="num">Сума без знижки</th><th class="num">Знижка, %</th><th class="num">До сплати</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Бойко Олена</td><td class="num">3</td><td class="num">1530,00</td><td class="num">10</td><td class="num">1377,00</td></tr>
+<tr><td class="idx">2</td><td>Коваль Андрій</td><td class="num">1</td><td class="num">290,00</td><td class="num">0</td><td class="num">290,00</td></tr>
+<tr><td class="idx">3</td><td>Мельничук Ірина</td><td class="num">4</td><td class="num">1930,00</td><td class="num">5</td><td class="num">1833,50</td></tr>
+<tr><td class="idx">4</td><td>Шевчук Тарас</td><td class="num">2</td><td class="num">540,00</td><td class="num">0</td><td class="num">540,00</td></tr>
+</tbody>
+</table>
+<div class="foot">Рядків: 4</div>
+</body>
+</html>

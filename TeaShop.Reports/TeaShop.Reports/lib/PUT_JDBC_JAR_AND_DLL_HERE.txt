@@ -1,0 +1,1 @@
+Copy mssql-jdbc-*.jre11.jar and mssql-jdbc_auth-*.x64.dll here.

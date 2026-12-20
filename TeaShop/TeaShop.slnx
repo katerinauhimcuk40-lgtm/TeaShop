@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../TeaShop.App/TeaShop.App.csproj" />
+  <Project Path="../TeaShop.Data/TeaShop.Data.csproj" />
+</Solution>
