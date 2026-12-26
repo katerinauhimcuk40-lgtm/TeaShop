@@ -29,7 +29,7 @@ SELECT
 FROM dbo.Tea          AS t
 JOIN dbo.TeaType      AS tt ON tt.id = t.id_type
 JOIN dbo.PurchaseItem AS pi ON pi.id_tea = t.id
-GROUP BY t.name, tt.name
+GROUP BY t.id, t.name, tt.name
 ORDER BY SUM(pi.quantity) DESC, t.name;
 GO
 
@@ -71,6 +71,6 @@ JOIN dbo.Purchase     AS p  ON p.id_client = c.id
 JOIN dbo.PurchaseItem AS pi ON pi.id_purchase = p.id
 WHERE p.purchase_date >= @date_from
   AND p.purchase_date <  DATEADD(DAY, 1, @date_to)   -- включно з останнім днем
-GROUP BY c.full_name, c.discount_percent
+GROUP BY c.id, c.full_name, c.discount_percent
 ORDER BY c.full_name;
 GO

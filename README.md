@@ -36,7 +36,7 @@
 1. Клонуйте репозиторій:
    `git clone https://github.com/katerinauhimcuk40-lgtm/TeaShop.git`
 2. Виконайте скрипти з папки `sql` у SQL Server Management Studio за порядком номерів, від `01` до `06`. Скрипти `07`–`10` містять тести.
-3. Відкрийте `TeaShop.App/TeaShop.App.slnx` у Visual Studio і запустіть проект. Рядок підключення лежить у `TeaShop.App/connection.txt`.
+3. Відкрийте `TeaShop.App/TeaShop.App.slnx` у Visual Studio і запустіть проект. Перед запуском скопіюйте `TeaShop.App/connection.example.txt` у `TeaShop.App/connection.txt` і за потреби змініть рядок підключення (без файлу використовується `localhost`).
 4. Для звітів запустіть `TeaShop.Reports/run_reports.bat`. Параметри підключення лежать у `TeaShop.Reports/config.properties`.
 
 ## Автор

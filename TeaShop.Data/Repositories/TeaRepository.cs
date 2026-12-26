@@ -54,17 +54,16 @@ namespace TeaShop.Data.Repositories
             SqlExec.NonQuery(_cs, "UPDATE dbo.Tea SET price = @p, stock = @s WHERE id = @id",
                 p => { p.AddWithValue("@p", price); p.AddWithValue("@s", stock); p.AddWithValue("@id", id); }) > 0;
 
-        /// <summary>Повне оновлення сорту.</summary>
+        /// <summary>Оновлює опис і ціну сорту. Залишок не змінюється, щоб не затерти паралельні продажі.</summary>
         public bool Update(Tea t) =>
             SqlExec.NonQuery(_cs,
-                "UPDATE dbo.Tea SET name=@n, id_type=@t, origin_country=@c, price=@p, stock=@s WHERE id=@id",
+                "UPDATE dbo.Tea SET name=@n, id_type=@t, origin_country=@c, price=@p WHERE id=@id",
                 p =>
                 {
                     p.AddWithValue("@n", t.Name);
                     p.AddWithValue("@t", t.IdType);
                     p.AddWithValue("@c", SqlExec.DbVal(t.OriginCountry));
                     p.AddWithValue("@p", t.Price);
-                    p.AddWithValue("@s", t.Stock);
                     p.AddWithValue("@id", t.Id);
                 }) > 0;
 

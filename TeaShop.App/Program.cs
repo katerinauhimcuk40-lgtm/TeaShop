@@ -12,7 +12,7 @@ internal static class Program
         string path = Path.Combine(AppContext.BaseDirectory, "connection.txt");
         string cs = File.Exists(path)
             ? File.ReadAllText(path).Trim()
-            : @"Server=.\SQLEXPRESS;Database=TeaShop_Main;Trusted_Connection=True;TrustServerCertificate=True";
+            : @"Server=localhost;Database=TeaShop_Main;Trusted_Connection=True;TrustServerCertificate=True";
 
         var db = new TeaShopContext(cs);
         bool ok;

@@ -1,2 +1,0 @@
-Main-Class: teashop.reports.Main
-Class-Path: lib/mssql-jdbc-13.6.3.jre11.jar

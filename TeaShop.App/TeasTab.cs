@@ -40,9 +40,12 @@ internal sealed class TeasTab : UserControl, IRefreshable
         };
         var country = new Field("Країна походження") { Text = src?.OriginCountry ?? "" };
         var price = new Field("Ціна, грн") { Text = src == null ? "" : src.Price.ToString("0.00") };
-        var stock = new Field("Залишок") { Text = src == null ? "0" : src.Stock.ToString() };
+        var stock = new Field("Залишок") { Text = "0" };
 
-        if (!FieldDialog.Ask(title, name, type, country, price, stock)) return null;
+        // Залишок вводиться лише для нового сорту; далі він змінюється продажами та прийманням товару
+        var fields = new List<Field> { name, type, country, price };
+        if (src == null) fields.Add(stock);
+        if (!FieldDialog.Ask(title, fields.ToArray())) return null;
         if (name.Text.Length == 0 || type.Selected is not TeaType tt)
         {
             Ui.Info("Вкажіть назву й вид чаю.");
