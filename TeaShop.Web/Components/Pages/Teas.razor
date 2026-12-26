@@ -1,0 +1,112 @@
+@page "/"
+@rendermode InteractiveServer
+@inject TeaShopContext Db
+
+<h1>Сорти чаю</h1>
+
+@if (message is not null)
+{
+    <p class="message" role="alert">@message</p>
+}
+
+<button @onclick="New">Додати сорт</button>
+
+@if (form is not null)
+{
+    <form @onsubmit="Save">
+        <label>Назва <input @bind="form.Name" maxlength="100" required /></label>
+        <label>Вид чаю
+            <select @bind="form.IdType">
+                @foreach (var t in types) { <option value="@t.Id">@t.Name</option> }
+            </select>
+        </label>
+        <label>Країна <input @bind="form.OriginCountry" maxlength="50" /></label>
+        <label>Ціна, грн <input type="number" step="0.01" min="0.01" @bind="form.Price" required /></label>
+        @if (form.Id == 0)
+        {
+            <label>Залишок <input type="number" min="0" @bind="form.Stock" /></label>
+        }
+        <button type="submit">Зберегти</button>
+        <button type="button" @onclick="() => form = null">Скасувати</button>
+    </form>
+}
+
+<div class="scroll">
+    <table>
+        <thead><tr><th>Назва</th><th>Вид</th><th>Країна</th><th class="num">Ціна, грн</th><th class="num">Залишок</th><th>Дії</th></tr></thead>
+        <tbody>
+            @foreach (var tea in teas)
+            {
+                <tr @key="tea.Id">
+                    <td>@tea.Name</td><td>@tea.TypeName</td><td>@tea.OriginCountry</td>
+                    <td class="num">@tea.Price.ToString("N2")</td><td class="num">@tea.Stock</td>
+                    <td class="actions">
+                        <button @onclick="() => Edit(tea)">Змінити</button>
+                        <input type="number" min="1" aria-label="Кількість для приймання" @bind="incoming" />
+                        <button @onclick="() => Receive(tea)">Прийняти</button>
+                        @if (deleting == tea.Id)
+                        {
+                            <button class="danger" @onclick="() => Delete(tea)">Так, видалити</button>
+                            <button @onclick="() => deleting = 0">Ні</button>
+                        }
+                        else
+                        {
+                            <button @onclick="() => deleting = tea.Id">Видалити</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<Tea> teas = new();
+    private List<TeaType> types = new();
+    private Tea? form;
+    private string? message;
+    private int deleting;
+    private int incoming = 10;
+
+    protected override void OnInitialized() => Run(() => { });
+
+    private void Run(Action action)
+    {
+        message = null;
+        try
+        {
+            action();
+            teas = Db.Teas.GetAll();
+            types = Db.TeaTypes.GetAll();
+        }
+        catch (TeaShopException ex) { message = ex.Message; }
+    }
+
+    private void New() => form = new Tea { IdType = types.FirstOrDefault()?.Id ?? 0 };
+
+    private void Edit(Tea t) => form = new Tea
+    {
+        Id = t.Id, Name = t.Name, IdType = t.IdType, OriginCountry = t.OriginCountry, Price = t.Price
+    };
+
+    private void Save() => Run(() =>
+    {
+        var f = form!;
+        var name = f.Name.Trim();
+        var country = string.IsNullOrWhiteSpace(f.OriginCountry) ? null : f.OriginCountry.Trim();
+        if (name.Length == 0) { message = "Вкажіть назву сорту."; return; }
+        f.Name = name;
+        f.OriginCountry = country;
+        if (f.Id == 0) Db.Teas.Create(f.Name, f.IdType, f.OriginCountry, f.Price, f.Stock);
+        else Db.Teas.Update(f);
+        form = null;
+    });
+
+    private void Receive(Tea t) => Run(() =>
+    {
+        if (incoming <= 0) message = "Кількість має бути більшою за нуль.";
+        else Db.Teas.AddStock(t.Id, incoming);
+    });
+
+    private void Delete(Tea t) => Run(() => { deleting = 0; Db.Teas.Delete(t.Id); });
+}

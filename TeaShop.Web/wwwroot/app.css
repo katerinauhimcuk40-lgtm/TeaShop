@@ -1,0 +1,17 @@
+:root { --leaf:#1f4d3a; --porcelain:#f3f7f5; --ink:#17231e; --line:#c5d5cd; --hibiscus:#9b2346; }
+body { margin:0; background:var(--porcelain); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+header { background:var(--leaf); padding:14px 24px; }
+header a { color:#fff; font:700 22px Georgia,serif; text-decoration:none; }
+main { max-width:1050px; margin:0 auto; padding:16px 24px; }
+h1 { font-family:Georgia,serif; }
+button, input, select { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); }
+button { cursor:pointer; border-color:var(--leaf); }
+button.danger, .message { color:var(--hibiscus); border-color:var(--hibiscus); }
+form { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:16px 0; }
+label { display:flex; flex-direction:column; }
+.scroll { overflow-x:auto; margin-top:16px; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+.num { text-align:right; }
+.actions { display:flex; gap:6px; }
+.actions input { width:4.5em; }
